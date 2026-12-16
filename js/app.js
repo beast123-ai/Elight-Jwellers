@@ -14,14 +14,12 @@ import { esc, renderCartDrawer, renderProductCard, renderStorefront, rs } from '
 import { renderAdmin } from './admin.js';
 
 const root = document.documentElement;
-const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 function applyTheme() {
-  const manual = localStorage.getItem('el_v2_theme');
-  root.setAttribute('data-bs-theme', manual || (mqDark.matches ? 'dark' : 'light'));
+  const saved = localStorage.getItem('el_v2_theme');
+  root.setAttribute('data-bs-theme', saved === 'dark' ? 'dark' : 'light');
 }
 applyTheme();
-mqDark.addEventListener('change', applyTheme);
 
 const state = {
   settings: loadState('settings', DEFAULT_SETTINGS),
@@ -138,12 +136,15 @@ function refreshProductGridOnly() {
   grid.innerHTML = filtered.length
     ? filtered.map((p) => renderProductCard(p)).join('')
     : `<div class="col-12 text-center py-5">
-         <p class="lead opacity-75 mb-3">No jewellery pieces match your current filter.</p>
-         <button class="btn btn-gold" data-reset-filter>Show All Jewellery</button>
+         <p class="body-lg text-muted-token mb-3">No jewellery pieces match your current filter.</p>
+         <button class="btn btn-primary-action" data-reset-filter>Show All Jewellery</button>
        </div>`;
 
   document.querySelectorAll('.cat-card').forEach((el) => {
     el.classList.toggle('active', el.dataset.cat === state.filterCat);
+  });
+  document.querySelectorAll('[data-cat-chip]').forEach((el) => {
+    el.classList.toggle('active', el.dataset.catChip === state.filterCat);
   });
   const filterSel = document.getElementById('shopFilter');
   if (filterSel) filterSel.value = state.filterCat;
@@ -189,7 +190,7 @@ function handleRoute() {
 // Global Click Delegation
 document.addEventListener('click', (e) => {
   const btn = e.target.closest(
-    '[data-theme-toggle],[data-hero-prev],[data-hero-next],[data-hero-dot],[data-cat],[data-reset-filter],[data-view-product],[data-add-cart],[data-place-order],[data-newsletter-sub],[data-admin-unlock],[data-admin-lock],[data-admin-tab],[data-new-product],[data-edit-product],[data-del-product],[data-save-product],[data-stock-step],[data-upload-target],[data-save-timing],[data-new-banner],[data-edit-banner],[data-toggle-banner],[data-del-banner],[data-save-banner],[data-order-filter],[data-view-order],[data-save-settings],[data-export-json],[data-import-json-trigger],[data-reset-demo]'
+    '[data-theme-toggle],[data-hero-prev],[data-hero-next],[data-hero-dot],[data-cat],[data-cat-chip],[data-reset-filter],[data-view-product],[data-add-cart],[data-place-order],[data-newsletter-sub],[data-admin-unlock],[data-admin-lock],[data-admin-tab],[data-new-product],[data-edit-product],[data-del-product],[data-save-product],[data-stock-step],[data-upload-target],[data-save-timing],[data-new-banner],[data-edit-banner],[data-toggle-banner],[data-del-banner],[data-save-banner],[data-order-filter],[data-view-order],[data-save-settings],[data-export-json],[data-import-json-trigger],[data-reset-demo]'
   );
   if (!btn) return;
   const d = btn.dataset;
@@ -211,6 +212,9 @@ document.addEventListener('click', (e) => {
     state.filterCat = d.cat;
     refreshProductGridOnly();
     document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+  } else if ('catChip' in d) {
+    state.filterCat = d.catChip;
+    refreshProductGridOnly();
   } else if ('resetFilter' in d) {
     state.filterCat = 'All';
     state.searchQuery = '';
@@ -228,22 +232,22 @@ document.addEventListener('click', (e) => {
         </div>
         <div class="col-md-6 p-4 d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start mb-2">
-            <span class="small text-uppercase text-gold" style="letter-spacing:0.15em;">${esc(p.category)}</span>
+            <span class="overline-text">${esc(p.category)}</span>
             <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <h2 class="h3 mb-2">${esc(p.name)}</h2>
+          <h2 class="headline-md mb-2">${esc(p.name)}</h2>
           <div class="mb-3">
-            <span class="fs-4 fw-semibold">${rs(p.price)}</span>
-            ${p.mrp > p.price ? `<span class="text-decoration-line-through opacity-50 ms-2">${rs(p.mrp)}</span>` : ''}
+            <span class="headline-sm">${rs(p.price)}</span>
+            ${p.mrp > p.price ? `<span class="body-sm text-decoration-line-through text-muted-token ms-2">${rs(p.mrp)}</span>` : ''}
           </div>
-          <p class="opacity-85">${esc(p.description || 'Handcrafted Indian jewellery with waterproof, anti-tarnish polish.')}</p>
-          <ul class="list-unstyled small opacity-75 border-top border-bottom py-2 mb-4">
+          <p class="body-md text-muted-token">${esc(p.description || 'Handcrafted Indian jewellery with waterproof, anti-tarnish polish.')}</p>
+          <ul class="list-unstyled body-sm text-muted-token border-top border-bottom py-2 mb-4">
             <li><strong>SKU:</strong> ${esc(p.sku || 'EL-' + p.id)}</li>
             <li><strong>Weight:</strong> ${p.weight} g</li>
             <li><strong>Availability:</strong> ${soldOut ? 'Out of Stock' : `${p.stock} pieces ready to dispatch`}</li>
           </ul>
-          <button class="btn btn-gold mt-auto w-100" data-add-cart="${p.id}" ${soldOut ? 'disabled' : ''}>
-            ${soldOut ? 'Currently Sold Out' : 'Add to Cart'}
+          <button class="btn btn-primary-action mt-auto w-100" data-add-cart="${p.id}" ${soldOut ? 'disabled' : ''}>
+            ${soldOut ? 'Currently Sold Out' : 'Add to Bag'}
           </button>
         </div>
       </div>`;
@@ -449,41 +453,41 @@ document.addEventListener('click', (e) => {
       <div class="p-4">
         <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
           <div>
-            <div class="small text-uppercase text-gold">Order Summary</div>
-            <h2 class="h4 mb-0">Order #${o.id}</h2>
-            <div class="small opacity-75">${esc(o.date || '')}</div>
+            <div class="overline-text">Order Summary</div>
+            <h2 class="headline-md mb-0">Order #${o.id}</h2>
+            <div class="body-sm text-muted-token">${esc(o.date || '')}</div>
           </div>
           <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="row g-3 mb-3">
           <div class="col-md-6">
-            <div class="small text-uppercase opacity-75">Customer & Delivery</div>
-            <div class="fw-semibold">${esc(o.name)}</div>
-            <div class="small">${esc(o.phone)}</div>
-            <div class="small opacity-85 mt-1">${esc(o.address)}</div>
+            <div class="overline-text text-muted-token">Customer &amp; Delivery</div>
+            <div class="label-lg">${esc(o.name)}</div>
+            <div class="body-sm">${esc(o.phone)}</div>
+            <div class="body-sm text-muted-token mt-1">${esc(o.address)}</div>
           </div>
           <div class="col-md-6">
-            <div class="small text-uppercase opacity-75">Payment & Status</div>
-            <div>Method: <strong>${esc(o.pay)}</strong></div>
-            <div>Status: <strong>${esc(o.status)}</strong></div>
-            <div>Total: <strong class="fs-5">${rs(o.total)}</strong></div>
+            <div class="overline-text text-muted-token">Payment &amp; Status</div>
+            <div class="body-md">Method: <strong>${esc(o.pay)}</strong></div>
+            <div class="body-md">Status: <strong>${esc(o.status)}</strong></div>
+            <div class="body-md">Total: <strong class="headline-sm">${rs(o.total)}</strong></div>
           </div>
         </div>
         <div class="border-top pt-3 mb-3">
-          <div class="small text-uppercase opacity-75 mb-2">Ordered Jewellery Pieces</div>
+          <div class="overline-text text-muted-token mb-2">Ordered Jewellery Pieces</div>
           ${(o.items || [])
             .map(
               (it) => `
-            <div class="d-flex justify-content-between py-1 border-bottom">
+            <div class="d-flex justify-content-between py-1 border-bottom body-md">
               <span>${esc(it.name)} × ${it.qty}</span>
-              <span class="fw-semibold">${rs(it.price * it.qty)}</span>
+              <span class="label-lg">${rs(it.price * it.qty)}</span>
             </div>`
             )
             .join('')}
         </div>
         <div class="d-flex justify-content-end gap-2">
-          <a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://wa.me/91${esc(String(o.phone).replace(/\D/g, '').slice(-10))}?text=${waText}">
-            <i class="bi bi-whatsapp me-1"></i> Send WhatsApp Update
+          <a class="btn btn-primary-action btn-sm" target="_blank" rel="noopener" href="https://wa.me/91${esc(String(o.phone).replace(/\D/g, '').slice(-10))}?text=${waText}">
+            <i class="bi bi-whatsapp"></i> Send WhatsApp Update
           </a>
         </div>
       </div>`;

@@ -1,89 +1,210 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elight Jewellers</title>
-<meta name="claude:search" content="A demo one-page jewellery shop and one-page admin panel. Browse product cards, use a slide-out cart and checkout, add pictures to blank slots, and manage products and orders.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={prefix:'tw-',corePlugins:{preflight:false}}</script>
-<style>
-:root{--brown:#4b2a14;--gold:#d0b070;--soft:#f7f3ee;--slot:#e6ded3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
-:root[data-bs-theme=dark]{--soft:#231d18;--slot:#342c24;--bs-body-bg:#171310;--bs-body-color:#f5f1ea}
-html{scroll-padding-top:80px}
-body{font-family:Jost,system-ui,sans-serif}
-h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:300}
-.card,.form-control,.form-select,.modal-content,.accordion-item,.accordion-button{border-radius:0!important}
-.btn{border-radius:0;text-transform:uppercase;font-size:13px;font-weight:500;padding:.7rem 1.4rem}
-.btn-gold{--bs-btn-bg:var(--gold);--bs-btn-color:#1c1c1c;--bs-btn-hover-bg:#c09d58;--bs-btn-hover-color:#1c1c1c;--bs-btn-active-bg:#c09d58;border-radius:99px}
-.btn-line{--bs-btn-border-color:currentColor;--bs-btn-hover-bg:var(--brown);--bs-btn-hover-color:#fff}
-.slot{position:relative;display:flex;align-items:center;justify-content:center;width:100%;border:0;background:var(--slot) center/cover;color:inherit;font-size:13px;transition:transform .5s}
-.zoom{overflow:hidden}.zoom:hover .slot{transform:scale(1.06)}
-.band{background:var(--brown);color:#fff}.soft{background:var(--soft)}
-.tag{position:absolute;top:10px;left:10px;z-index:1;background:#c92524;color:#fff;font-size:11px;padding:2px 8px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Elight Jewellers</title>
+    <meta name="claude:search"
+        content="A demo one-page jewellery shop and one-page admin panel. Browse product cards, use a slide-out cart and checkout, add pictures to blank slots, and manage products and orders.">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>tailwind.config = { prefix: 'tw-', corePlugins: { preflight: false } }</script>
+    <style>
+        :root {
+            --brown: #4b2a14;
+            --gold: #d0b070;
+            --soft: #f7f3ee;
+            --slot: #e6ded3;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0);
+            padding-bottom: env(safe-area-inset-bottom, 0)
+        }
+
+        :root[data-bs-theme=dark] {
+            --soft: #231d18;
+            --slot: #342c24;
+            --bs-body-bg: #171310;
+            --bs-body-color: #f5f1ea
+        }
+
+        html {
+            scroll-padding-top: 80px
+        }
+
+        body {
+            font-family: Jost, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: Newsreader, Georgia, serif;
+            font-weight: 300
+        }
+
+        .card,
+        .form-control,
+        .form-select,
+        .modal-content,
+        .accordion-item,
+        .accordion-button {
+            border-radius: 0 !important
+        }
+
+        .btn {
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 500;
+            padding: .7rem 1.4rem
+        }
+
+        .btn-gold {
+            --bs-btn-bg: var(--gold);
+            --bs-btn-color: #1c1c1c;
+            --bs-btn-hover-bg: #c09d58;
+            --bs-btn-hover-color: #1c1c1c;
+            --bs-btn-active-bg: #c09d58;
+            border-radius: 99px
+        }
+
+        .btn-line {
+            --bs-btn-border-color: currentColor;
+            --bs-btn-hover-bg: var(--brown);
+            --bs-btn-hover-color: #fff
+        }
+
+        .slot {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            border: 0;
+            background: var(--slot) center/cover;
+            color: inherit;
+            font-size: 13px;
+            transition: transform .5s
+        }
+
+        .zoom {
+            overflow: hidden
+        }
+
+        .zoom:hover .slot {
+            transform: scale(1.06)
+        }
+
+        .band {
+            background: var(--brown);
+            color: #fff
+        }
+
+        .soft {
+            background: var(--soft)
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background: #c92524;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 8px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div id="app"></div>
-<div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-label="Cart"><div class="offcanvas-header"><h3 class="m-0">Your cart</h3><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body" id="cartBody"></div></div>
-<div class="modal fade" id="quick" tabindex="-1" aria-label="Product details"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content" id="quickBody"></div></div></div>
-<div class="toast position-fixed bottom-0 start-0 m-3" id="toast" role="status"><div class="toast-body" id="msg"></div></div>
-<input type="file" id="file" accept="image/*" hidden>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-const theme=()=>R.setAttribute('data-bs-theme',R.dataset.theme||(mq.matches?'dark':'light'));theme();mq.onchange=theme;new MutationObserver(theme).observe(R,{attributeFilter:['data-theme']});
-const CATS=['Rings','Earrings','Necklaces','Bracelets','Mangalsutra','Chains','Ear cuffs','Anklets','Nose pins','Gift sets'];
-// Data layer: swap load/save for Supabase later
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('el-'+k))??d}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem('el-'+k,JSON.stringify(v))}catch(e){toast('Storage is full or blocked. This will be lost on reload.')}};
-let products=load('products',['Halo ring','Drop earrings','Layered necklace','Twist kada','Daily mangalsutra','Snake chain','Leaf ear cuff','Bead anklet','Gift set'].map((n,i)=>({id:i+1,name:n,cat:CATS[i<8?i:9],price:299+i*100,weight:5+i,stock:10})));
-let cart=load('cart',{}),orders=load('orders',[]),images=load('images',{}),cat='All',editing=null,imgKey;
-const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function toast(t){$('#msg').textContent=t;bootstrap.Toast.getOrCreateInstance($('#toast')).show()}
-const slot=(k,label,cls='tw-aspect-[4/5]')=>`<button class="slot ${cls}" data-img="${k}" aria-label="Add or change picture: ${esc(label)}" ${images[k]?`style="background-image:url(${images[k]})"`:''}>${images[k]?'':'+ '+esc(label)}</button>`;
-const field=(n,l,t='text',v='')=>`<label class="d-block mb-2 small">${l}<input class="form-control" name="${n}" type="${t}" value="${esc(v)}" ${t=='number'?'min="0"':''} required></label>`;
-const select=(n,list,v,a='')=>`<select class="form-select" name="${n}" ${a}>${list.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
-const head=(t,s)=>`<div class="text-center mb-4"><h2 class="display-6">${t}</h2><p class="opacity-75 m-0">${s}</p></div>`;
-const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
-const card=p=>`<div class="col-6 col-lg-4"><div class="card h-100 border-0 bg-transparent"><div class="zoom position-relative">${!p.stock?'<span class="tag">Sold out</span>':p.id<4?'<span class="tag">Bestseller</span>':''}${slot('p'+p.id,p.name)}</div><div class="card-body px-0 text-center d-flex flex-column gap-2"><div class="small opacity-75">${p.cat}</div><h3 class="h5 m-0">${esc(p.name)}</h3><div class="fw-semibold">${rs(p.price)}</div><div class="mt-auto d-flex flex-wrap gap-2 justify-content-center"><button class="btn btn-line" data-view="${p.id}">Details</button><button class="btn btn-gold" data-add="${p.id}" ${p.stock?'':'disabled'}>Add to cart</button></div></div></div></div>`;
-const grid=()=>products.filter(p=>cat=='All'||p.cat==cat).map(card).join('')||'<p class="text-center">Nothing in this category yet.</p>';
-function site(){return `
+    <div id="app"></div>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-label="Cart">
+        <div class="offcanvas-header">
+            <h3 class="m-0">Your cart</h3><button class="btn-close" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="cartBody"></div>
+    </div>
+    <div class="modal fade" id="quick" tabindex="-1" aria-label="Product details">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="quickBody"></div>
+        </div>
+    </div>
+    <div class="toast position-fixed bottom-0 start-0 m-3" id="toast" role="status">
+        <div class="toast-body" id="msg"></div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const R = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+        const theme = () => R.setAttribute('data-bs-theme', R.dataset.theme || (mq.matches ? 'dark' : 'light')); theme(); mq.onchange = theme; new MutationObserver(theme).observe(R, { attributeFilter: ['data-theme'] });
+        const CATS = ['Rings', 'Earrings', 'Necklaces', 'Bracelets', 'Mangalsutra', 'Chains', 'Ear cuffs', 'Anklets', 'Nose pins', 'Gift sets'];
+        // Data layer: swap load/save for Supabase later
+        const load = (k, d) => { try { return JSON.parse(localStorage.getItem('el-' + k)) ?? d } catch (e) { return d } };
+        const save = (k, v) => { try { localStorage.setItem('el-' + k, JSON.stringify(v)) } catch (e) { toast('Storage is full or blocked. This will be lost on reload.') } };
+        let products = load('products', ['Halo ring', 'Drop earrings', 'Layered necklace', 'Twist kada', 'Daily mangalsutra', 'Snake chain', 'Leaf ear cuff', 'Bead anklet', 'Gift set'].map((n, i) => ({ id: i + 1, name: n, cat: CATS[i < 8 ? i : 9], price: 299 + i * 100, weight: 5 + i, stock: 10 })));
+        let cart = load('cart', {}), orders = load('orders', []), images = load('images', {}), cat = 'All', editing = null, imgKey;
+        const $ = s => document.querySelector(s), rs = n => '₹' + n.toLocaleString('en-IN');
+        const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        function toast(t) { $('#msg').textContent = t; bootstrap.Toast.getOrCreateInstance($('#toast')).show() }
+        const slot = (k, label, cls = 'tw-aspect-[4/5]') => `<button class="slot ${cls}" data-img="${k}" aria-label="Add or change picture: ${esc(label)}" ${images[k] ? `style="background-image:url(${images[k]})"` : ''}>${images[k] ? '' : '+ ' + esc(label)}</button>`;
+        const field = (n, l, t = 'text', v = '') => `<label class="d-block mb-2 small">${l}<input class="form-control" name="${n}" type="${t}" value="${esc(v)}" ${t == 'number' ? 'min="0"' : ''} required></label>`;
+        const select = (n, list, v, a = '') => `<select class="form-select" name="${n}" ${a}>${list.map(x => `<option ${x == v ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+        const head = (t, s) => `<div class="text-center mb-4"><h2 class="display-6">${t}</h2><p class="opacity-75 m-0">${s}</p></div>`;
+        const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+        const card = p => `<div class="col-6 col-lg-4"><div class="card h-100 border-0 bg-transparent"><div class="zoom position-relative">${!p.stock ? '<span class="tag">Sold out</span>' : p.id < 4 ? '<span class="tag">Bestseller</span>' : ''}${slot('p' + p.id, p.name)}</div><div class="card-body px-0 text-center d-flex flex-column gap-2"><div class="small opacity-75">${p.cat}</div><h3 class="h5 m-0">${esc(p.name)}</h3><div class="fw-semibold">${rs(p.price)}</div><div class="mt-auto d-flex flex-wrap gap-2 justify-content-center"><button class="btn btn-line" data-view="${p.id}">Details</button><button class="btn btn-gold" data-add="${p.id}" ${p.stock ? '' : 'disabled'}>Add to cart</button></div></div></div></div>`;
+        const grid = () => products.filter(p => cat == 'All' || p.cat == cat).map(card).join('') || '<p class="text-center">Nothing in this category yet.</p>';
+        function site() {
+            return `
 <div class="band text-center small py-2">25% off (details to be confirmed). Delivery in 4–5 days.</div>
-<nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom"><div class="container"><a class="navbar-brand serif fs-3" href="#home">Elight Jewellers</a><button class="btn btn-line ms-auto order-lg-2" data-bs-toggle="offcanvas" data-bs-target="#cart">Cart <span id="n">${count()}</span></button><button class="navbar-toggler ms-2" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse justify-content-center" id="menu"><ul class="navbar-nav">${['Shop','Collections','About','Reviews','Contact'].map(x=>`<li class="nav-item"><a class="nav-link" href="#${x.toLowerCase()}">${x}</a></li>`).join('')}</ul></div></div></nav>
-<header id="home" class="position-relative">${slot('hero','Hero picture','tw-h-[78vh] tw-min-h-[440px] !tw-items-start tw-pt-6')}<div class="position-absolute bottom-0 start-0 end-0 text-center text-white tw-p-8 tw-pt-24 tw-bg-gradient-to-t tw-from-black/80 tw-pointer-events-none"><h1 class="display-3">Western jewellery that stays bright</h1><p>Waterproof, anti-tarnish, skin friendly.</p><a class="btn btn-gold tw-pointer-events-auto" href="#shop">Shop now</a></div></header>
-<div class="soft py-3"><div class="container row row-cols-2 row-cols-md-4 mx-auto text-center g-2">${['Waterproof','Anti-tarnish','Hypoallergenic','6 month warranty'].map(x=>`<div class="col serif fs-5">${x}</div>`).join('')}</div></div>
-<section class="container py-5">${head('Shop by category','Tap a name to filter the shop')}<div class="row row-cols-2 row-cols-md-5 g-3">${CATS.map((c,i)=>`<div class="col"><div class="zoom">${slot('c'+i,c,'tw-aspect-square')}</div><button class="btn w-100 border-bottom" data-cat="${c}">${c}</button></div>`).join('')}</div></section>
-<section id="shop" class="soft py-5"><div class="container">${head('Our jewellery','Sample products and prices')}<div class="mx-auto mb-4 tw-max-w-xs">${select('cat',['All',...CATS],cat,'id="filter" aria-label="Category"')}</div><div class="row g-4" id="grid">${grid()}</div></div></section>
-<section id="collections" class="band py-5"><div class="container row g-4 mx-auto">${[['daily','Everyday wear','Chains','Light pieces for work and college.'],['gift','Gift sets','Gift sets','Ready to give, for birthdays and festivals.']].map(x=>`<div class="col-md-6"><div class="zoom">${slot(x[0],x[1]+' picture','tw-aspect-[4/3] !tw-text-neutral-900 dark:!tw-text-white')}</div><h3 class="mt-3">${x[1]}</h3><p>${x[3]}</p><button class="btn btn-gold" data-cat="${x[2]}">View ${x[1].toLowerCase()}</button></div>`).join('')}</div></section>
-<section id="about" class="container py-5"><div class="row g-5 align-items-center"><div class="col-md-6">${slot('about','Brand picture','tw-aspect-[4/3]')}</div><div class="col-md-6"><h2 class="display-6">About Elight</h2><p>Beautiful Western jewellery for women, made to be worn every day.</p><p class="opacity-75">[Founder’s story goes here.]</p></div></div></section>
-<section id="reviews" class="soft py-5"><div class="container">${head('Customer reviews','Waiting for real reviews from customers')}<div class="row g-4">${[1,2,3].map(i=>`<div class="col-md-4"><div class="card h-100 p-4 text-center"><div class="mx-auto tw-w-24 rounded-circle overflow-hidden">${slot('r'+i,'Photo','tw-aspect-square')}</div><p class="my-3">[Customer review]</p><strong>[Name]</strong></div></div>`).join('')}</div></div></section>
-<section class="container py-5 tw-max-w-3xl">${head('Good to know','')}<div class="accordion" id="faq">${[['Delivery','Your order arrives in 4–5 days. Shipping charge to be confirmed.'],['Returns','We do not accept returns.'],['Warranty','Every piece has a 6 month warranty.'],['Payment','UPI, cards, net banking and bank transfer.']].map((x,i)=>`<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f${i}">${x[0]}</button></h3><div id="f${i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">${x[1]}</div></div></div>`).join('')}</div></section>
-<footer id="contact" class="band py-5"><div class="container row g-4 mx-auto"><div class="col-md-4"><h3>Elight Jewellers</h3><p>Monday to Saturday, 10am to 8pm</p></div><div class="col-md-4"><h3>Contact us</h3><p>9351471259<br>malinaresh6266@gmail.com</p><a class="btn btn-gold" href="https://wa.me/919351471259" target="_blank" rel="noopener">Chat on WhatsApp</a></div><div class="col-md-4"><h3>Offers by email</h3><form onsubmit="return false">${field('email','Email','email')}<button class="btn btn-gold" data-sub>Sign up</button></form></div><a class="text-white small" href="#admin">Admin panel</a></div></footer>`}
-function admin(){const p=products.find(x=>x.id==editing)||{};const box=(t,h)=>`<div class="card p-3 mb-4"><h2 class="h4">${t}</h2>${h}</div>`;const table=(h,r)=>`<div class="table-responsive"><table class="table align-middle text-nowrap"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')||`<tr><td colspan="${h.length}">Nothing yet.</td></tr>`}</tbody></table></div>`;
-return `<nav class="band py-3"><div class="container-fluid px-4 d-flex justify-content-between align-items-center"><span class="serif fs-4">Elight admin</span><a class="btn btn-gold" href="#home">View website</a></div></nav><main class="container-fluid p-4 soft min-vh-100"><div class="row g-3 mb-4">${[['Products',products.length],['Orders',orders.length],['Pending',orders.filter(o=>o.status=='Pending').length],['Order value',rs(orders.reduce((s,o)=>s+o.total,0))]].map(x=>`<div class="col-6 col-lg-3"><div class="card p-3 tw-border-t-4 tw-border-t-[#d0b070]"><span class="opacity-75">${x[0]}</span><span class="serif display-6">${x[1]}</span></div></div>`).join('')}</div>
-<div class="row g-4"><div class="col-xl-8">${box('Products',table(['Picture','Name','Category','Price','Stock',''],products.map(x=>`<tr><td><div class="tw-w-14">${slot('p'+x.id,'','tw-aspect-square')}</div></td><td>${esc(x.name)}</td><td>${x.cat}</td><td>${rs(x.price)}</td><td><span class="badge ${x.stock>3?'text-bg-success':'text-bg-danger'}">${x.stock}</span></td><td><button class="btn btn-line btn-sm" data-edit="${x.id}">Edit</button> <button class="btn btn-sm text-danger" data-del="${x.id}">Delete</button></td></tr>`)))}${box('Orders',table(['Order','Customer','Total','Payment','Status'],orders.map((o,i)=>`<tr><td>#${o.id}</td><td>${esc(o.name)}<br>${esc(o.phone)}</td><td>${rs(o.total)}</td><td>${esc(o.pay)}</td><td>${select('s',['Pending','Packed','Shipped','Delivered'],o.status,`data-status="${i}" aria-label="Status"`)}</td></tr>`)))}</div><div class="col-xl-4">${box(p.id?'Edit product':'Add product',`<form id="pform" onsubmit="return false">${field('name','Name','text',p.name||'')}<label class="d-block mb-2 small">Category${select('cat',CATS,p.cat)}</label>${field('price','Price (₹)','number',p.price??'')}${field('weight','Weight (g)','number',p.weight??'')}${field('stock','Stock','number',p.stock??'')}<button class="btn btn-gold w-100" data-save>Save product</button></form>`)}<p class="small">Demo: no sign-in yet. Data stays in this browser.</p></div></div></main>`}
-function drawCart(){const items=products.filter(p=>cart[p.id]);$('#cartBody').innerHTML=items.length?items.map(p=>`<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div>${esc(p.name)}<br>${rs(p.price)} × ${cart[p.id]}</div><div><button class="btn btn-line btn-sm" data-add="${p.id}" data-d="-1" aria-label="Decrease">−</button> <button class="btn btn-line btn-sm" data-add="${p.id}" aria-label="Increase">+</button></div></div>`).join('')+`<h3 class="my-3">Total ${rs(items.reduce((s,p)=>s+p.price*cart[p.id],0))}</h3><form id="order" onsubmit="return false">${field('name','Full name')}${field('phone','Mobile number','tel')}${field('address','Address with PIN code')}<label class="d-block mb-3 small">Payment${select('pay',['UPI','Card or net banking','Bank transfer'])}</label><button class="btn btn-gold w-100" data-order>Place order</button></form>`:'<p>Your cart is empty. Add a piece from the shop.</p>';if($('#n'))$('#n').textContent=count()}
-let wasAdmin;
-function render(){const a=location.hash=='#admin',y=scrollY;$('#app').innerHTML=a?admin():site();drawCart();scrollTo({top:y,behavior:'instant'})}
-function route(){const a=location.hash=='#admin';if(a!==wasAdmin){wasAdmin=a;render();const t=!a&&location.hash&&document.getElementById(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-img],[data-add],[data-view],[data-cat],[data-order],[data-sub],[data-save],[data-edit],[data-del]');if(!t)return;const d=t.dataset;
-if(d.img){imgKey=d.img;$('#file').click()}
-else if(d.add){const p=products.find(x=>x.id==d.add);cart[p.id]=Math.min(p.stock,(cart[p.id]||0)+Number(d.d||1));if(cart[p.id]<1)delete cart[p.id];save('cart',cart);drawCart();if(!t.closest('#cart'))toast('Added to cart')}
-else if(d.view){const p=products.find(x=>x.id==d.view);$('#quickBody').innerHTML=`<div class="row g-0"><div class="col-md-6">${slot('p'+p.id,p.name)}</div><div class="col-md-6 p-4"><button class="btn-close float-end" data-bs-dismiss="modal" aria-label="Close"></button><h3>${esc(p.name)}</h3><p class="fs-4">${rs(p.price)}</p><p>${p.cat}, ${p.weight} g. Anti-tarnish stainless steel.</p><button class="btn btn-gold" data-add="${p.id}" ${p.stock?'':'disabled'}>Add to cart</button></div></div>`;bootstrap.Modal.getOrCreateInstance($('#quick')).show()}
-else if(d.cat){cat=d.cat;$('#filter').value=cat;$('#grid').innerHTML=grid();$('#shop').scrollIntoView({behavior:'smooth'})}
-else if('order'in d){const f=$('#order');if(!f.reportValidity())return;const o=Object.fromEntries(new FormData(f)),items=products.filter(p=>cart[p.id]);o.total=items.reduce((s,p)=>s+p.price*cart[p.id],0);items.forEach(p=>p.stock=Math.max(0,p.stock-cart[p.id]));Object.assign(o,{id:1001+orders.length,status:'Pending'});orders.unshift(o);cart={};save('orders',orders);save('cart',cart);save('products',products);render();toast('Demo order #'+o.id+' placed. No payment taken.')}
-else if('sub'in d){if(t.form.reportValidity())toast('Demo only: email not saved yet.')}
-else if('save'in d){const f=$('#pform');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));['price','weight','stock'].forEach(k=>v[k]=Number(v[k]));editing?Object.assign(products.find(x=>x.id==editing),v):products.push({id:Date.now(),...v});editing=null;save('products',products);render();toast('Product saved')}
-else if(d.edit){editing=d.edit;render();$('#pform').scrollIntoView()}
-else if(d.del){if(t.textContent!='Confirm'){t.textContent='Confirm';return}products=products.filter(x=>x.id!=d.del);delete cart[d.del];editing=null;save('products',products);save('cart',cart);render()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id=='filter'){cat=t.value;$('#grid').innerHTML=grid()}else if(t.dataset.status!=null){orders[t.dataset.status].status=t.value;save('orders',orders);render()}});
-$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f),s=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);images[imgKey]=c.toDataURL('image/jpeg',.75);save('images',images);const q=bootstrap.Modal.getInstance($('#quick'));q&&q.hide();render()}catch(x){toast('Could not read that file. Try a JPG or PNG.')}e.target.value=''};
-addEventListener('hashchange',route);route();
-</script>
+<nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom"><div class="container"><a class="navbar-brand serif fs-3" href="#home">Elight Jewellers</a><button class="btn btn-line ms-auto order-lg-2" data-bs-toggle="offcanvas" data-bs-target="#cart">Cart <span id="n">${count()}</span></button><button class="navbar-toggler ms-2" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse justify-content-center" id="menu"><ul class="navbar-nav">${['Shop', 'Collections', 'About', 'Reviews', 'Contact'].map(x => `<li class="nav-item"><a class="nav-link" href="#${x.toLowerCase()}">${x}</a></li>`).join('')}</ul></div></div></nav>
+<header id="home" class="position-relative">${slot('hero', 'Hero picture', 'tw-h-[78vh] tw-min-h-[440px] !tw-items-start tw-pt-6')}<div class="position-absolute bottom-0 start-0 end-0 text-center text-white tw-p-8 tw-pt-24 tw-bg-gradient-to-t tw-from-black/80 tw-pointer-events-none"><h1 class="display-3">Western jewellery that stays bright</h1><p>Waterproof, anti-tarnish, skin friendly.</p><a class="btn btn-gold tw-pointer-events-auto" href="#shop">Shop now</a></div></header>
+<div class="soft py-3"><div class="container row row-cols-2 row-cols-md-4 mx-auto text-center g-2">${['Waterproof', 'Anti-tarnish', 'Hypoallergenic', '6 month warranty'].map(x => `<div class="col serif fs-5">${x}</div>`).join('')}</div></div>
+<section class="container py-5">${head('Shop by category', 'Tap a name to filter the shop')}<div class="row row-cols-2 row-cols-md-5 g-3">${CATS.map((c, i) => `<div class="col"><div class="zoom">${slot('c' + i, c, 'tw-aspect-square')}</div><button class="btn w-100 border-bottom" data-cat="${c}">${c}</button></div>`).join('')}</div></section>
+<section id="shop" class="soft py-5"><div class="container">${head('Our jewellery', 'Sample products and prices')}<div class="mx-auto mb-4 tw-max-w-xs">${select('cat', ['All', ...CATS], cat, 'id="filter" aria-label="Category"')}</div><div class="row g-4" id="grid">${grid()}</div></div></section>
+<section id="collections" class="band py-5"><div class="container row g-4 mx-auto">${[['daily', 'Everyday wear', 'Chains', 'Light pieces for work and college.'], ['gift', 'Gift sets', 'Gift sets', 'Ready to give, for birthdays and festivals.']].map(x => `<div class="col-md-6"><div class="zoom">${slot(x[0], x[1] + ' picture', 'tw-aspect-[4/3] !tw-text-neutral-900 dark:!tw-text-white')}</div><h3 class="mt-3">${x[1]}</h3><p>${x[3]}</p><button class="btn btn-gold" data-cat="${x[2]}">View ${x[1].toLowerCase()}</button></div>`).join('')}</div></section>
+<section id="about" class="container py-5"><div class="row g-5 align-items-center"><div class="col-md-6">${slot('about', 'Brand picture', 'tw-aspect-[4/3]')}</div><div class="col-md-6"><h2 class="display-6">About Elight</h2><p>Beautiful Western jewellery for women, made to be worn every day.</p><p class="opacity-75">[Founder’s story goes here.]</p></div></div></section>
+<section id="reviews" class="soft py-5"><div class="container">${head('Customer reviews', 'Waiting for real reviews from customers')}<div class="row g-4">${[1, 2, 3].map(i => `<div class="col-md-4"><div class="card h-100 p-4 text-center"><div class="mx-auto tw-w-24 rounded-circle overflow-hidden">${slot('r' + i, 'Photo', 'tw-aspect-square')}</div><p class="my-3">[Customer review]</p><strong>[Name]</strong></div></div>`).join('')}</div></div></section>
+<section class="container py-5 tw-max-w-3xl">${head('Good to know', '')}<div class="accordion" id="faq">${[['Delivery', 'Your order arrives in 4–5 days. Shipping charge to be confirmed.'], ['Returns', 'We do not accept returns.'], ['Warranty', 'Every piece has a 6 month warranty.'], ['Payment', 'UPI, cards, net banking and bank transfer.']].map((x, i) => `<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f${i}">${x[0]}</button></h3><div id="f${i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">${x[1]}</div></div></div>`).join('')}</div></section>
+<footer id="contact" class="band py-5"><div class="container row g-4 mx-auto"><div class="col-md-4"><h3>Elight Jewellers</h3><p>Monday to Saturday, 10am to 8pm</p></div><div class="col-md-4"><h3>Contact us</h3><p>9351471259<br>malinaresh6266@gmail.com</p><a class="btn btn-gold" href="https://wa.me/919351471259" target="_blank" rel="noopener">Chat on WhatsApp</a></div><div class="col-md-4"><h3>Offers by email</h3><form onsubmit="return false">${field('email', 'Email', 'email')}<button class="btn btn-gold" data-sub>Sign up</button></form></div><a class="text-white small" href="#admin">Admin panel</a></div></footer>`
+        }
+        function admin() {
+            const p = products.find(x => x.id == editing) || {}; const box = (t, h) => `<div class="card p-3 mb-4"><h2 class="h4">${t}</h2>${h}</div>`; const table = (h, r) => `<div class="table-responsive"><table class="table align-middle text-nowrap"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('') || `<tr><td colspan="${h.length}">Nothing yet.</td></tr>`}</tbody></table></div>`;
+            return `<nav class="band py-3"><div class="container-fluid px-4 d-flex justify-content-between align-items-center"><span class="serif fs-4">Elight admin</span><a class="btn btn-gold" href="#home">View website</a></div></nav><main class="container-fluid p-4 soft min-vh-100"><div class="row g-3 mb-4">${[['Products', products.length], ['Orders', orders.length], ['Pending', orders.filter(o => o.status == 'Pending').length], ['Order value', rs(orders.reduce((s, o) => s + o.total, 0))]].map(x => `<div class="col-6 col-lg-3"><div class="card p-3 tw-border-t-4 tw-border-t-[#d0b070]"><span class="opacity-75">${x[0]}</span><span class="serif display-6">${x[1]}</span></div></div>`).join('')}</div>
+<div class="row g-4"><div class="col-xl-8">${box('Products', table(['Picture', 'Name', 'Category', 'Price', 'Stock', ''], products.map(x => `<tr><td><div class="tw-w-14">${slot('p' + x.id, '', 'tw-aspect-square')}</div></td><td>${esc(x.name)}</td><td>${x.cat}</td><td>${rs(x.price)}</td><td><span class="badge ${x.stock > 3 ? 'text-bg-success' : 'text-bg-danger'}">${x.stock}</span></td><td><button class="btn btn-line btn-sm" data-edit="${x.id}">Edit</button> <button class="btn btn-sm text-danger" data-del="${x.id}">Delete</button></td></tr>`)))}${box('Orders', table(['Order', 'Customer', 'Total', 'Payment', 'Status'], orders.map((o, i) => `<tr><td>#${o.id}</td><td>${esc(o.name)}<br>${esc(o.phone)}</td><td>${rs(o.total)}</td><td>${esc(o.pay)}</td><td>${select('s', ['Pending', 'Packed', 'Shipped', 'Delivered'], o.status, `data-status="${i}" aria-label="Status"`)}</td></tr>`)))}</div><div class="col-xl-4">${box(p.id ? 'Edit product' : 'Add product', `<form id="pform" onsubmit="return false">${field('name', 'Name', 'text', p.name || '')}<label class="d-block mb-2 small">Category${select('cat', CATS, p.cat)}</label>${field('price', 'Price (₹)', 'number', p.price ?? '')}${field('weight', 'Weight (g)', 'number', p.weight ?? '')}${field('stock', 'Stock', 'number', p.stock ?? '')}<button class="btn btn-gold w-100" data-save>Save product</button></form>`)}<p class="small">Demo: no sign-in yet. Data stays in this browser.</p></div></div></main>`
+        }
+        function drawCart() { const items = products.filter(p => cart[p.id]); $('#cartBody').innerHTML = items.length ? items.map(p => `<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div>${esc(p.name)}<br>${rs(p.price)} × ${cart[p.id]}</div><div><button class="btn btn-line btn-sm" data-add="${p.id}" data-d="-1" aria-label="Decrease">−</button> <button class="btn btn-line btn-sm" data-add="${p.id}" aria-label="Increase">+</button></div></div>`).join('') + `<h3 class="my-3">Total ${rs(items.reduce((s, p) => s + p.price * cart[p.id], 0))}</h3><form id="order" onsubmit="return false">${field('name', 'Full name')}${field('phone', 'Mobile number', 'tel')}${field('address', 'Address with PIN code')}<label class="d-block mb-3 small">Payment${select('pay', ['UPI', 'Card or net banking', 'Bank transfer'])}</label><button class="btn btn-gold w-100" data-order>Place order</button></form>` : '<p>Your cart is empty. Add a piece from the shop.</p>'; if ($('#n')) $('#n').textContent = count() }
+        let wasAdmin;
+        function render() { const a = location.hash == '#admin', y = scrollY; $('#app').innerHTML = a ? admin() : site(); drawCart(); scrollTo({ top: y, behavior: 'instant' }) }
+        function route() { const a = location.hash == '#admin'; if (a !== wasAdmin) { wasAdmin = a; render(); const t = !a && location.hash && document.getElementById(location.hash.slice(1)); t ? t.scrollIntoView() : scrollTo(0, 0) } }
+        document.addEventListener('click', e => {
+            const t = e.target.closest('[data-img],[data-add],[data-view],[data-cat],[data-order],[data-sub],[data-save],[data-edit],[data-del]'); if (!t) return; const d = t.dataset;
+            if (d.img) { imgKey = d.img; $('#file').click() }
+            else if (d.add) { const p = products.find(x => x.id == d.add); cart[p.id] = Math.min(p.stock, (cart[p.id] || 0) + Number(d.d || 1)); if (cart[p.id] < 1) delete cart[p.id]; save('cart', cart); drawCart(); if (!t.closest('#cart')) toast('Added to cart') }
+            else if (d.view) { const p = products.find(x => x.id == d.view); $('#quickBody').innerHTML = `<div class="row g-0"><div class="col-md-6">${slot('p' + p.id, p.name)}</div><div class="col-md-6 p-4"><button class="btn-close float-end" data-bs-dismiss="modal" aria-label="Close"></button><h3>${esc(p.name)}</h3><p class="fs-4">${rs(p.price)}</p><p>${p.cat}, ${p.weight} g. Anti-tarnish stainless steel.</p><button class="btn btn-gold" data-add="${p.id}" ${p.stock ? '' : 'disabled'}>Add to cart</button></div></div>`; bootstrap.Modal.getOrCreateInstance($('#quick')).show() }
+            else if (d.cat) { cat = d.cat; $('#filter').value = cat; $('#grid').innerHTML = grid(); $('#shop').scrollIntoView({ behavior: 'smooth' }) }
+            else if ('order' in d) { const f = $('#order'); if (!f.reportValidity()) return; const o = Object.fromEntries(new FormData(f)), items = products.filter(p => cart[p.id]); o.total = items.reduce((s, p) => s + p.price * cart[p.id], 0); items.forEach(p => p.stock = Math.max(0, p.stock - cart[p.id])); Object.assign(o, { id: 1001 + orders.length, status: 'Pending' }); orders.unshift(o); cart = {}; save('orders', orders); save('cart', cart); save('products', products); render(); toast('Demo order #' + o.id + ' placed. No payment taken.') }
+            else if ('sub' in d) { if (t.form.reportValidity()) toast('Demo only: email not saved yet.') }
+            else if ('save' in d) { const f = $('#pform'); if (!f.reportValidity()) return; const v = Object.fromEntries(new FormData(f));['price', 'weight', 'stock'].forEach(k => v[k] = Number(v[k])); editing ? Object.assign(products.find(x => x.id == editing), v) : products.push({ id: Date.now(), ...v }); editing = null; save('products', products); render(); toast('Product saved') }
+            else if (d.edit) { editing = d.edit; render(); $('#pform').scrollIntoView() }
+            else if (d.del) { if (t.textContent != 'Confirm') { t.textContent = 'Confirm'; return } products = products.filter(x => x.id != d.del); delete cart[d.del]; editing = null; save('products', products); save('cart', cart); render() }
+        });
+        document.addEventListener('change', e => { const t = e.target; if (t.id == 'filter') { cat = t.value; $('#grid').innerHTML = grid() } else if (t.dataset.status != null) { orders[t.dataset.status].status = t.value; save('orders', orders); render() } });
+        $('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const b = await createImageBitmap(f), s = Math.min(1, 1200 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * s; c.height = b.height * s; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); images[imgKey] = c.toDataURL('image/jpeg', .75); save('images', images); const q = bootstrap.Modal.getInstance($('#quick')); q && q.hide(); render() } catch (x) { toast('Could not read that file. Try a JPG or PNG.') } e.target.value = '' };
+        addEventListener('hashchange', route); route();
+    </script>
 </body>
+
 </html>
