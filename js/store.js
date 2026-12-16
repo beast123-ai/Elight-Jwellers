@@ -45,7 +45,12 @@ export function renderStorefront(state) {
           .map(
             (b, idx) => `
           <div class="hero-slide ${idx === safeSlide ? 'active' : ''}" data-slide="${idx}" aria-hidden="${idx !== safeSlide}">
-            <img src="${esc(b.image)}" alt="${esc(b.title)}">
+            <img
+              src="${esc(b.image)}"
+              alt="${esc(b.title)}"
+              loading="${idx === safeSlide ? 'eager' : 'lazy'}"
+              fetchpriority="${idx === safeSlide ? 'high' : 'low'}"
+              decoding="async">
             <div class="hero-overlay">
               <div class="container">
                 <div class="col-lg-7">
@@ -250,7 +255,7 @@ export function renderStorefront(state) {
         <div class="col-md-6">
           <div class="card collection-card h-100">
             <div class="media-frame mb-3" style="aspect-ratio: 16/10;">
-              <img src="images/banner-3.jpg" alt="Festive Velvet Gift Hampers" loading="lazy">
+              <img src="images/banner-3.webp" alt="Festive Velvet Gift Hampers" loading="lazy">
             </div>
             <div class="overline-text mb-1">Auspicious Gifting</div>
             <h3 class="headline-md mb-2">Shagun Velvet Gift Sets</h3>
@@ -310,7 +315,7 @@ export function renderStorefront(state) {
           <div class="col-md-4">
             <div class="card h-100 text-center">
               <div class="mx-auto mb-3 rounded-circle overflow-hidden border" style="width: 76px; height: 76px;">
-                <img src="${esc(r.image)}" alt="${esc(r.name)}" style="width:100%;height:100%;object-fit:cover;">
+                <img src="${esc(r.image)}" alt="${esc(r.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
               </div>
               <div class="text-primary-cocoa mb-2 body-sm">
                 <i class="bi bi-star-fill"></i>

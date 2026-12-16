@@ -4,13 +4,13 @@
 export const STORAGE_PREFIX = 'el_v2_';
 
 export const DEFAULT_CATEGORIES = [
-  { id: 'Bridal Sets', label: 'Bridal Sets', image: 'images/prod-bridal-necklace.jpg' },
+  { id: 'Bridal Sets', label: 'Bridal Sets', image: 'images/prod-bridal-necklace.webp' },
   { id: 'Mangalsutra', label: 'Mangalsutra', image: 'images/prod-mangalsutra.webp' },
-  { id: 'Kadas & Bangles', label: 'Kadas & Bangles', image: 'images/prod-kada.jpg' },
+  { id: 'Kadas & Bangles', label: 'Kadas & Bangles', image: 'images/prod-kada.webp' },
   { id: 'Necklaces', label: 'Necklaces', image: 'images/banner-1.webp' },
-  { id: 'Earrings', label: 'Earrings', image: 'images/prod-jhumka.jpg' },
+  { id: 'Earrings', label: 'Earrings', image: 'images/prod-jhumka.webp' },
   { id: 'Anklets', label: 'Anklets', image: 'images/prod-anklet.webp' },
-  { id: 'Gift Sets', label: 'Gift Sets', image: 'images/prod-giftset.jpg' }
+  { id: 'Gift Sets', label: 'Gift Sets', image: 'images/prod-giftset.webp' }
 ];
 
 export const DEFAULT_BANNERS = [
@@ -41,7 +41,7 @@ export const DEFAULT_BANNERS = [
     subtitle: 'Velvet keepsake boxes paired with heritage bangles, chandbalis, and timeless gift sets ready for celebrations.',
     ctaText: 'View Gift Sets',
     targetCategory: 'Gift Sets',
-    image: 'images/banner-3.jpg',
+    image: 'images/banner-3.webp',
     active: true
   }
 ];
@@ -57,7 +57,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 68,
     stock: 8,
     tag: 'Bridal Pick',
-    image: 'images/prod-bridal-necklace.jpg',
+    image: 'images/prod-bridal-necklace.webp',
     description: 'Uncut Kundan stones hand-set in 22k gold-toned alloy with cascading freshwater pearl drops and matching maang tikka.'
   },
   {
@@ -83,7 +83,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 42,
     stock: 12,
     tag: 'Bestseller',
-    image: 'images/prod-kada.jpg',
+    image: 'images/prod-kada.webp',
     description: 'Pair of artisan-carved hinged kadas accented with fine pearl edging and antique heritage polish.'
   },
   {
@@ -96,7 +96,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 22,
     stock: 18,
     tag: 'Trending',
-    image: 'images/prod-jhumka.jpg',
+    image: 'images/prod-jhumka.webp',
     description: 'Classic dome-shaped antique gold jhumkas crowned with ruby-hued Kundan stones and micro pearl ghungroos.'
   },
   {
@@ -109,7 +109,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 56,
     stock: 6,
     tag: 'Limited',
-    image: 'images/prod-bangles.jpg',
+    image: 'images/prod-bangles.webp',
     description: 'Set of 6 coordinated gold-toned bridal bangles studded with mirror-cut Kundan crystals for weddings and pujas.'
   },
   {
@@ -135,7 +135,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 85,
     stock: 9,
     tag: 'Gift Ready',
-    image: 'images/prod-giftset.jpg',
+    image: 'images/prod-giftset.webp',
     description: 'Signature espresso velvet keepsake box containing a coordinated festive necklace, jhumka earrings, and adjustable ring.'
   },
   {
@@ -148,7 +148,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 26,
     stock: 3,
     tag: 'Low Stock',
-    image: 'images/banner-3.jpg',
+    image: 'images/banner-3.webp',
     description: 'Crescent-moon festive chandbalis detailed with antique goldwork and delicate pearl clusters.'
   },
   {
@@ -230,7 +230,7 @@ export const REVIEWS = [
   {
     name: 'Ritika Agrawal, Jaipur',
     badge: 'Verified Bridal Buyer',
-    image: 'images/prod-bridal-necklace.jpg',
+    image: 'images/prod-bridal-necklace.webp',
     quote: 'Wore the Noor Kundan Choker for my sangeet and everyone thought it was real 22k gold. Super comfortable and lightweight.'
   },
   {
@@ -242,7 +242,7 @@ export const REVIEWS = [
   {
     name: 'Kavita Mehta, Ahmedabad',
     badge: 'Verified Gift Buyer',
-    image: 'images/prod-giftset.jpg',
+    image: 'images/prod-giftset.webp',
     quote: 'Ordered two Shagun Gift Hampers for my sister’s wedding favours. The velvet box packaging felt truly luxurious.'
   }
 ];

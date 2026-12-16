@@ -283,7 +283,7 @@ function renderAdminTab(state, metrics) {
             </div>
             <form id="adminProductForm" onsubmit="return false">
               <div class="mb-3 text-center">
-                <img id="prodPreviewImg" src="${esc(state.draftProdImage || editingProd?.image || 'images/prod-bridal-necklace.jpg')}" alt="Preview" style="width:120px;height:150px;object-fit:cover;border:1px solid var(--el-border);border-radius:var(--rounded-md);">
+                <img id="prodPreviewImg" src="${esc(state.draftProdImage || editingProd?.image || 'images/prod-bridal-necklace.webp')}" alt="Preview" style="width:120px;height:150px;object-fit:cover;border:1px solid var(--el-border);border-radius:var(--rounded-md);">
                 <div class="mt-2 d-flex justify-content-center gap-2">
                   <button type="button" class="btn btn-secondary-outline btn-sm" data-upload-target="product"><i class="bi bi-upload"></i> Upload Photo</button>
                 </div>
@@ -332,7 +332,7 @@ function renderAdminTab(state, metrics) {
               </div>
               <div class="mb-2">
                 <label class="label-md mb-1">Image Path or URL</label>
-                <input class="form-control form-control-sm" name="image" id="prodImageInput" value="${esc(state.draftProdImage || editingProd?.image || 'images/prod-bridal-necklace.jpg')}" required>
+                <input class="form-control form-control-sm" name="image" id="prodImageInput" value="${esc(state.draftProdImage || editingProd?.image || 'images/prod-bridal-necklace.webp')}" required>
               </div>
               <div class="mb-3">
                 <label class="label-md mb-1">Description</label>

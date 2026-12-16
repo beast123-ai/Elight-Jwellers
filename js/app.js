@@ -51,7 +51,13 @@ const state = {
 const webpImagePaths = new Map([
   ['images/banner-1.jpg', 'images/banner-1.webp'],
   ['images/banner-2.jpg', 'images/banner-2.webp'],
+  ['images/banner-3.jpg', 'images/banner-3.webp'],
+  ['images/prod-bangles.jpg', 'images/prod-bangles.webp'],
+  ['images/prod-bridal-necklace.jpg', 'images/prod-bridal-necklace.webp'],
   ['images/prod-anklet.jpg', 'images/prod-anklet.webp'],
+  ['images/prod-giftset.jpg', 'images/prod-giftset.webp'],
+  ['images/prod-jhumka.jpg', 'images/prod-jhumka.webp'],
+  ['images/prod-kada.jpg', 'images/prod-kada.webp'],
   ['images/prod-mangalsutra.jpg', 'images/prod-mangalsutra.webp']
 ]);
 
@@ -176,9 +182,20 @@ function render(preserveScroll = true) {
 
   if (loadingScreenEl && !loadingScreenDismissalScheduled) {
     loadingScreenDismissalScheduled = true;
-    const minDuration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850;
-    const remaining = Math.max(0, minDuration - (performance.now() - loadingStartedAt));
-    window.setTimeout(() => loadingScreenEl.classList.add('is-hidden'), remaining);
+    const heroImage = appEl.querySelector('.hero-slide.active img');
+    const imageReady = heroImage
+      ? heroImage.decode().catch((error) => {
+          console.error('Unable to decode the hero image.', error);
+        })
+      : Promise.resolve();
+    const minDuration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+    const minimumWait = new Promise((resolve) => {
+      window.setTimeout(
+        resolve,
+        Math.max(0, minDuration - (performance.now() - loadingStartedAt))
+      );
+    });
+    Promise.all([imageReady, minimumWait]).then(() => loadingScreenEl.classList.add('is-hidden'));
   }
 
   if (preserveScroll) {

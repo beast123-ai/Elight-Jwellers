@@ -90,7 +90,7 @@ body {
   font-size: clamp(1.5rem, 5vw, 2.25rem);
   white-space: nowrap;
   clip-path: inset(0 100% 0 0);
-  animation: site-loader-type 850ms steps(15, end) forwards;
+  animation: site-loader-type 450ms steps(15, end) forwards;
 }
 
 @keyframes site-loader-type {
