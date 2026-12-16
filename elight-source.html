@@ -202,7 +202,7 @@
             else if (d.del) { if (t.textContent != 'Confirm') { t.textContent = 'Confirm'; return } products = products.filter(x => x.id != d.del); delete cart[d.del]; editing = null; save('products', products); save('cart', cart); render() }
         });
         document.addEventListener('change', e => { const t = e.target; if (t.id == 'filter') { cat = t.value; $('#grid').innerHTML = grid() } else if (t.dataset.status != null) { orders[t.dataset.status].status = t.value; save('orders', orders); render() } });
-        $('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const b = await createImageBitmap(f), s = Math.min(1, 1200 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * s; c.height = b.height * s; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); images[imgKey] = c.toDataURL('image/jpeg', .75); save('images', images); const q = bootstrap.Modal.getInstance($('#quick')); q && q.hide(); render() } catch (x) { toast('Could not read that file. Try a JPG or PNG.') } e.target.value = '' };
+        $('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const b = await createImageBitmap(f), s = Math.min(1, 1200 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = b.width * s; c.height = b.height * s; c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); images[imgKey] = c.toDataURL('image/webp', .75); save('images', images); const q = bootstrap.Modal.getInstance($('#quick')); q && q.hide(); render() } catch (x) { toast('Could not read that file. Try a JPG or PNG.') } e.target.value = '' };
         addEventListener('hashchange', route); route();
     </script>
 </body>

@@ -411,7 +411,7 @@ function renderAdminTab(state, metrics) {
             </div>
             <form id="adminBannerForm" onsubmit="return false">
               <div class="mb-3 text-center">
-                <img id="bannerPreviewImg" src="${esc(state.draftBannerImage || editingBanner?.image || 'images/banner-1.jpg')}" alt="Banner preview" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--el-border);border-radius:var(--rounded-md);">
+                <img id="bannerPreviewImg" src="${esc(state.draftBannerImage || editingBanner?.image || 'images/banner-1.webp')}" alt="Banner preview" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--el-border);border-radius:var(--rounded-md);">
                 <button type="button" class="btn btn-secondary-outline btn-sm mt-2" data-upload-target="banner"><i class="bi bi-upload"></i> Upload Banner Image</button>
               </div>
               <div class="mb-2">
@@ -441,7 +441,7 @@ function renderAdminTab(state, metrics) {
               </div>
               <div class="mb-3">
                 <label class="label-md mb-1">Image Path or URL</label>
-                <input class="form-control form-control-sm" name="image" id="bannerImageInput" value="${esc(state.draftBannerImage || editingBanner?.image || 'images/banner-1.jpg')}" required>
+                <input class="form-control form-control-sm" name="image" id="bannerImageInput" value="${esc(state.draftBannerImage || editingBanner?.image || 'images/banner-1.webp')}" required>
               </div>
               <button class="btn btn-primary-action w-100" data-save-banner>${editingBanner ? 'Update Slide' : 'Add Banner Slide'}</button>
             </form>

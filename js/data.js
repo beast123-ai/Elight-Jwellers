@@ -5,11 +5,11 @@ export const STORAGE_PREFIX = 'el_v2_';
 
 export const DEFAULT_CATEGORIES = [
   { id: 'Bridal Sets', label: 'Bridal Sets', image: 'images/prod-bridal-necklace.jpg' },
-  { id: 'Mangalsutra', label: 'Mangalsutra', image: 'images/prod-mangalsutra.jpg' },
+  { id: 'Mangalsutra', label: 'Mangalsutra', image: 'images/prod-mangalsutra.webp' },
   { id: 'Kadas & Bangles', label: 'Kadas & Bangles', image: 'images/prod-kada.jpg' },
-  { id: 'Necklaces', label: 'Necklaces', image: 'images/banner-1.jpg' },
+  { id: 'Necklaces', label: 'Necklaces', image: 'images/banner-1.webp' },
   { id: 'Earrings', label: 'Earrings', image: 'images/prod-jhumka.jpg' },
-  { id: 'Anklets', label: 'Anklets', image: 'images/prod-anklet.jpg' },
+  { id: 'Anklets', label: 'Anklets', image: 'images/prod-anklet.webp' },
   { id: 'Gift Sets', label: 'Gift Sets', image: 'images/prod-giftset.jpg' }
 ];
 
@@ -21,7 +21,7 @@ export const DEFAULT_BANNERS = [
     subtitle: 'Handcrafted bridal chokers, statement jhumkas, and ceremonial sets sculpted for unforgettable wedding moments.',
     ctaText: 'Explore Bridal',
     targetCategory: 'Bridal Sets',
-    image: 'images/banner-1.jpg',
+    image: 'images/banner-1.webp',
     active: true
   },
   {
@@ -31,7 +31,7 @@ export const DEFAULT_BANNERS = [
     subtitle: 'Featherlight daily-wear mangalsutras and filigree kadas finished with waterproof, anti-tarnish lustre.',
     ctaText: 'Shop Mangalsutra',
     targetCategory: 'Mangalsutra',
-    image: 'images/banner-2.jpg',
+    image: 'images/banner-2.webp',
     active: true
   },
   {
@@ -70,7 +70,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 14,
     stock: 15,
     tag: 'Bestseller',
-    image: 'images/prod-mangalsutra.jpg',
+    image: 'images/prod-mangalsutra.webp',
     description: 'Delicate single-strand black beads paired with a diamond-cut floral gold pendant. Skin-safe and tarnish-resistant for daily wear.'
   },
   {
@@ -122,7 +122,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 28,
     stock: 14,
     tag: '',
-    image: 'images/prod-anklet.jpg',
+    image: 'images/prod-anklet.webp',
     description: 'Flexible woven-chain gold-toned anklets finished with soft-chiming ghungroo bells and secure S-hook clasp.'
   },
   {
@@ -161,7 +161,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 18,
     stock: 11,
     tag: '',
-    image: 'images/banner-2.jpg',
+    image: 'images/banner-2.webp',
     description: 'Traditional twin-vati inspired modern mangalsutra crafted for effortless elegance from office to evening celebrations.'
   },
   {
@@ -174,7 +174,7 @@ export const DEFAULT_PRODUCTS = [
     weight: 78,
     stock: 4,
     tag: 'Bridal Pick',
-    image: 'images/banner-1.jpg',
+    image: 'images/banner-1.webp',
     description: 'Statement ceremonial haar layered with hand-polished Kundan motifs and matched jhumkas for bridal trousseau.'
   }
 ];
@@ -236,7 +236,7 @@ export const REVIEWS = [
   {
     name: 'Sneha Kulkarni, Pune',
     badge: 'Verified Buyer',
-    image: 'images/prod-mangalsutra.jpg',
+    image: 'images/prod-mangalsutra.webp',
     quote: 'I have worn the Aanya Mangalsutra every single day for four months, including showers, and the gold finish looks brand new.'
   },
   {

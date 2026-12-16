@@ -67,6 +67,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: var(--el-neutral);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.site-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-loader-text {
+  color: var(--el-primary);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: site-loader-type 850ms steps(15, end) forwards;
+}
+
+@keyframes site-loader-type {
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Editorial Typography Scale */
 h1, h2, h3, h4, .serif {
   font-family: "Newsreader", Georgia, serif;
@@ -738,9 +770,19 @@ h1, h2, h3, h4, .serif {
   }
 }
 
+@media (max-width: 767.98px) {
+  .hero-nav-btn {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  .site-loader-text {
+    clip-path: none;
+    animation: none;
   }
 }

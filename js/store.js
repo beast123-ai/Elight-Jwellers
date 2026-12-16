@@ -237,7 +237,7 @@ export function renderStorefront(state) {
         <div class="col-md-6">
           <div class="card collection-card h-100">
             <div class="media-frame mb-3" style="aspect-ratio: 16/10;">
-              <img src="images/banner-1.jpg" alt="Bridal Trousseau Collection" loading="lazy">
+              <img src="images/banner-1.webp" alt="Bridal Trousseau Collection" loading="lazy">
             </div>
             <div class="overline-text mb-1">Wedding Trousseau</div>
             <h3 class="headline-md mb-2">Bridal Kundan &amp; Chokers</h3>
@@ -269,7 +269,7 @@ export function renderStorefront(state) {
         <div class="row g-5 align-items-center">
           <div class="col-lg-6">
             <div class="media-frame" style="aspect-ratio: 4/3; border: 1px solid var(--el-border);">
-              <img src="images/banner-2.jpg" alt="${esc(settings.aboutTitle)}" loading="lazy">
+              <img src="images/banner-2.webp" alt="${esc(settings.aboutTitle)}" loading="lazy">
             </div>
           </div>
           <div class="col-lg-6">

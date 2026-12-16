@@ -14,6 +14,9 @@ import { esc, renderCartDrawer, renderProductCard, renderStorefront, rs } from '
 import { renderAdmin } from './admin.js';
 
 const root = document.documentElement;
+const loadingScreenEl = document.getElementById('loadingScreen');
+const loadingStartedAt = performance.now();
+let loadingScreenDismissalScheduled = false;
 
 function applyTheme() {
   const saved = localStorage.getItem('el_v2_theme');
@@ -44,6 +47,21 @@ const state = {
   draftBannerImage: '',
   uploadTarget: null
 };
+
+const webpImagePaths = new Map([
+  ['images/banner-1.jpg', 'images/banner-1.webp'],
+  ['images/banner-2.jpg', 'images/banner-2.webp'],
+  ['images/prod-anklet.jpg', 'images/prod-anklet.webp'],
+  ['images/prod-mangalsutra.jpg', 'images/prod-mangalsutra.webp']
+]);
+
+for (const items of [state.banners, state.categories, state.products]) {
+  for (const item of items) {
+    if (typeof item.image === 'string' && webpImagePaths.has(item.image)) {
+      item.image = webpImagePaths.get(item.image);
+    }
+  }
+}
 
 const appEl = document.getElementById('app');
 const cartBodyEl = document.getElementById('cartBody');
@@ -155,6 +173,13 @@ function render(preserveScroll = true) {
   const prevY = window.scrollY;
   appEl.innerHTML = isAdmin ? renderAdmin(state) : renderStorefront(state);
   refreshCartUI();
+
+  if (loadingScreenEl && !loadingScreenDismissalScheduled) {
+    loadingScreenDismissalScheduled = true;
+    const minDuration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850;
+    const remaining = Math.max(0, minDuration - (performance.now() - loadingStartedAt));
+    window.setTimeout(() => loadingScreenEl.classList.add('is-hidden'), remaining);
+  }
 
   if (preserveScroll) {
     window.scrollTo({ top: prevY, behavior: 'instant' });
@@ -604,7 +629,7 @@ fileInputEl.addEventListener('change', async (e) => {
     canvas.width = Math.round(bmp.width * scale);
     canvas.height = Math.round(bmp.height * scale);
     canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+    const dataUrl = canvas.toDataURL('image/webp', 0.8);
 
     if (state.uploadTarget === 'product') {
       state.draftProdImage = dataUrl;
